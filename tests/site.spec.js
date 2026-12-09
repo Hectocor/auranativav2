@@ -7,11 +7,18 @@ test.beforeEach(async ({ page }) => {
 
 test('la portada y el catálogo funcionan sin desbordamiento', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aura Nativa Orfebrería');
+  await page.screenshot({ path: test.info().outputPath('portada.png') });
   await expect(page.locator('#hero-preview-img')).toHaveJSProperty('complete', true);
   expect(await page.locator('#hero-preview-img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => window.innerWidth),
   );
+
+  const gallery = page.getByRole('group', { name: 'Joyas destacadas' });
+  const pendant = gallery.getByRole('button', { name: /Colgante de piedra azul/ });
+  await pendant.click();
+  await expect(pendant).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#hero-preview-img')).toHaveAttribute('src', 'assets/img/joya-destacada-corazon.webp');
 
   await page.getByRole('button', { name: 'Anillos', exact: true }).click();
   const product = page.locator('.product-card').filter({ hasText: 'Anillo Azul Nativo' });
@@ -26,13 +33,13 @@ test('la portada y el catálogo funcionan sin desbordamiento', async ({ page }) 
 });
 
 test('el desplazamiento respeta el movimiento reducido', async ({ page }) => {
-  const storyImage = page.locator('.story-img-main');
+  const storyImage = page.locator('.story-img-detail');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await storyImage.scrollIntoViewIfNeeded();
   await expect(storyImage).toHaveCSS('animation-name', 'none');
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(storyImage).toHaveCSS('animation-name', 'stone-reveal');
+  await expect(storyImage).toHaveCSS('animation-name', 'workshop-reveal');
 });
 
 test('el menú móvil se cierra al navegar', async ({ page, isMobile }) => {

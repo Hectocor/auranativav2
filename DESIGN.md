@@ -1,9 +1,13 @@
-# Dirección visual de Aura Nativa
+# Aura Nativa v2
 
-Sitio editorial de orfebrería familiar de Talca. Las fotografías de las piezas y del taller sostienen el recorrido desde la portada hasta la historia, el catálogo y el contacto. Mantener el lapislázuli, el verde oliva y la plata como referencias de color. Dar el mayor peso visual a las joyas y usar títulos claros y breves.
+La portada abre con una composición de catálogo de orfebrería en azul lapislázuli oscuro, plata y papel cálido. La pieza real tiene el mayor peso visual. El visitante puede cambiar de joya en la portada o abrir el catálogo y consultar por WhatsApp.
 
-- **Taste** orienta la composición y el uso de fotografía original.
-- **Impeccable** guía la revisión de jerarquía, contraste, foco y adaptación móvil.
-- **Emil Kowalski** orienta la duración de las transiciones y las interacciones por teclado.
-- **Scroll Craft** inspira el acercamiento progresivo al colgante en la sección de historia. La foto enmarca la transición de portada a relato. El texto permanece legible durante el recorrido.
-- **Playwright** comprueba el sitio en escritorio y móvil, incluido el recorrido con movimiento reducido.
+| Herramienta | Aplicación en el sitio |
+| --- | --- |
+| Taste | Composición asimétrica, fotografía del catálogo original y una acción principal en portada. |
+| Impeccable | Tipografía editorial, contraste, filtros visibles y tarjetas sin cajas decorativas. |
+| Emil Kowalski | Galería bajo control del visitante, transición breve, foco visible y estado de selección anunciado. |
+| Scroll Craft | Una foto del taller se revela sobre la imagen de la pieza al entrar a la historia. El efecto se desactiva con movimiento reducido. |
+| Playwright | Verificación de portada, fotografía, catálogo, detalle de producto, navegación móvil y movimiento reducido. |
+
+Las skills se instalan en el proyecto con `npm run setup:skills` y se emplean al trabajar en el código. El sitio publicado entrega HTML, CSS, JavaScript y las imágenes.

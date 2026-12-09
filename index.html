@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Hoja de estilos principal -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2.1">
 </head>
 <body>
 
@@ -66,8 +66,8 @@
         </a>
 
         <!-- Botón Hamburguesa Móvil -->
-        <button id="mobile-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
-          <i class="fas fa-bars"></i>
+        <button id="mobile-toggle" class="mobile-nav-toggle" aria-controls="nav-menu" aria-expanded="false">
+          Menú
         </button>
       </div>
 
@@ -75,56 +75,30 @@
   </header>
 
   <main>
-    <!-- ==========================================================================
-         4. PORTADA PRINCIPAL (HERO) CON ROTADOR AUTOMÁTICO DE JOYAS
-         ========================================================================== -->
     <section id="inicio" class="hero-section">
-      <div class="hero-overlay"></div>
       <div class="container hero-grid">
-        
         <div class="hero-content">
-          <div class="hero-badge-group">
-            <span class="badge-marca-chile">Marca Chile 🏅</span>
-            <span class="badge-years">18 años de oficio</span>
-          </div>
-
-          <h1 class="hero-title">Aura Nativa Orfebrería</h1>
-          <p class="hero-subtitle">Joyas hechas a mano con historia, identidad y tradición.</p>
-          
-          <p class="hero-description">
-            Descubre la belleza de la joyería artesanal inspirada en la Región del Maule y la ciudad de Talca. 
-            Cada pieza es creada a mano con dedicación, rescatando símbolos de nuestra cultura campestre, nuestro patrimonio y nuestras raíces.
-          </p>
-
-          <span class="hero-highlight-phrase">
-            "Lleva contigo un pedacito de nuestra historia."
-          </span>
-
+          <h1 class="hero-title">Aura Nativa <em>Orfebrería</em></h1>
+          <p class="hero-subtitle">Joyas de plata hechas a mano en Talca.</p>
+          <p class="hero-description">Trabajamos la plata y las piedras naturales para dar forma a piezas inspiradas en el Maule.</p>
           <div class="hero-actions">
-            <a href="#catalogo" class="btn btn-primary">
-              <i class="fas fa-gem"></i> Ver catálogo
-            </a>
-            <a href="https://wa.me/56995127168?text=Hola%20Aura%20Nativa%2C%20quisiera%20consultar%20por%20una%20joya." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-              <i class="fab fa-whatsapp"></i> Encargar una joya
-            </a>
-            <a href="#ubicacion" class="btn btn-outline" style="color: #FFFFFF; border-color: #FFFFFF;">
-              <i class="fas fa-store"></i> Visítanos en Talca
-            </a>
+            <a href="#catalogo" class="btn btn-primary">Explorar el catálogo <span aria-hidden="true">↘</span></a>
+            <a href="https://wa.me/56995127168?text=Hola%20Aura%20Nativa%2C%20quisiera%20consultar%20por%20una%20joya." target="_blank" rel="noopener noreferrer" class="hero-contact">Encargar una joya</a>
           </div>
+          <a href="#ubicacion" class="hero-location">Mercado Provisorio de Talca · Local 66</a>
         </div>
 
-        <!-- Tarjeta destacada con rotador dinámico de imágenes -->
         <div class="hero-card-preview">
           <div class="hero-card-img-wrap">
-            <img id="hero-preview-img" src="assets/img/joya-destacada-corazon.webp" alt="Colgante Corazón de Lapislázuli en Plata 950 - Aura Nativa Orfebrería">
-            <div id="hero-preview-caption" class="hero-card-caption">
-              <strong>Joya Destacada: Colgante Corazón de Lapislázuli</strong>
-              Plata 950 & Lapislázuli Maulino • Hecho a mano en Talca
-            </div>
+            <img id="hero-preview-img" src="assets/img/joya-01.webp" alt="Aros de plata y lapislázuli" fetchpriority="high">
           </div>
-          <div id="hero-dots-nav" class="hero-dots-nav" style="padding: 0.5rem 0; background: rgba(0,0,0,0.7);"></div>
+          <div class="hero-gallery-footer">
+            <div id="hero-preview-caption" class="hero-card-caption" aria-live="polite">
+              <strong>Aros de plata y lapislázuli</strong>
+            </div>
+            <div id="hero-dots-nav" class="hero-dots-nav" role="group" aria-label="Joyas destacadas"></div>
+          </div>
         </div>
-
       </div>
     </section>
 
@@ -136,12 +110,12 @@
         <div class="story-grid">
           
           <div class="story-image-stack">
-            <img src="assets/img/joya-destacada-corazon.webp" alt="Colgante Corazón de Lapislázuli artesanal" class="story-img-main">
+            <img src="assets/img/joya-destacada-corazon.webp" alt="Colgante artesanal de piedra azul" class="story-img-main">
+            <img src="assets/img/historia-taller.webp" alt="El taller tradicional de la familia" class="story-img-detail" loading="lazy">
           </div>
 
           <div class="story-text">
-            <span class="section-tag">Nuestras raíces</span>
-            <h2 class="section-title text-left">Nuestra historia y compromiso con la joyería</h2>
+            <h2 class="section-title text-left">Un oficio de familia</h2>
             
             <p>
               <strong>Aura Nativa Orfebrería</strong> es una empresa familiar dedicada a la creación de joyas artesanales con identidad histórica y regional. Desde Talca, desarrollamos piezas de plata inspiradas en la riqueza cultural, natural y patrimonial de la Región del Maule.
@@ -201,9 +175,8 @@
          ========================================================================== -->
     <section id="catalogo" class="section-padding bg-beige">
       <div class="container">
-        <div class="text-center">
-          <span class="section-tag">Catálogo Completo</span>
-          <h2 class="section-title">Nuestra Galería de Productos</h2>
+        <div class="catalog-heading">
+          <h2 class="section-title">Catálogo de joyas</h2>
           <p class="section-subtitle">Filtra por categoría o busca tu estilo preferido. Cada joya es elaborada minuciosamente a mano.</p>
         </div>
 
@@ -222,7 +195,7 @@
         <!-- Búsqueda en catálogo -->
         <div class="catalog-search-wrap">
           <i class="fas fa-search catalog-search-icon"></i>
-          <input type="text" id="catalog-search" class="catalog-search-input" placeholder="Buscar por nombre, piedra o técnica...">
+          <input type="text" id="catalog-search" aria-label="Buscar en el catálogo" class="catalog-search-input" placeholder="Buscar por nombre, piedra o técnica...">
         </div>
 
         <!-- Grid dinámico de tarjetas -->
@@ -862,6 +835,6 @@
   </button>
 
   <!-- Script principal JS -->
-  <script src="script.js"></script>
+  <script src="script.js?v=2.1"></script>
 </body>
 </html>

@@ -140,46 +140,22 @@ document.addEventListener('DOMContentLoaded', () => {
      2. ROTADOR DINÁMICO DE JOYAS DESTACADAS EN HERO
      ========================================================================== */
   const heroFeaturedItems = [
-    {
-      src: "assets/img/joya-destacada-corazon.webp",
-      title: "Joya Destacada: Colgante Corazón de Lapislázuli",
-      subtitle: "Plata 950 & Lapislázuli Maulino • Hecho a mano en Talca"
-    },
-    {
-      src: "assets/img/joya-01.webp",
-      title: "Colección Copihue: Elegancia Natural",
-      subtitle: "Flor Nacional moldeada en plata y lapislázuli"
-    },
-    {
-      src: "assets/img/joya-04.webp",
-      title: "Collar Flechas de Lapislázuli",
-      subtitle: "Diseño geométrica contemporáneo en piedra nativa"
-    },
-    {
-      src: "assets/img/joya-06.webp",
-      title: "Aros Espuela Criolla",
-      subtitle: "Tradición campestre y forjado maulino"
-    },
-    {
-      src: "assets/img/joya-10.webp",
-      title: "Anillo Azul Nativo",
-      subtitle: "Pieza única con vetas de pirita natural"
-    }
+    {"src":"assets/img/joya-01.webp","title":"Aros de plata y lapislázuli"},
+    {"src":"assets/img/joya-destacada-corazon.webp","title":"Colgante de piedra azul"},
+    {"src":"assets/img/joya-04.webp","title":"Conjunto de plata y piedra azul"},
+    {"src":"assets/img/joya-06.webp","title":"Aros articulados de piedra azul"},
+    {"src":"assets/img/joya-10.webp","title":"Aros con piedras verdes y azules"},
   ];
 
   const heroPreviewImg = document.getElementById('hero-preview-img');
   const heroPreviewCaption = document.getElementById('hero-preview-caption');
   const heroDotsNav = document.getElementById('hero-dots-nav');
 
-  let currentHeroIndex = 0;
-  let heroTimer = null;
-
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let heroSwap;
 
   function setHeroSlide(index) {
     if (!heroPreviewImg || !heroPreviewCaption) return;
-    currentHeroIndex = index;
 
     clearTimeout(heroSwap);
     const duration = reducedMotion.matches ? 0 : 180;
@@ -189,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = heroFeaturedItems[index];
       heroPreviewImg.src = item.src;
       heroPreviewImg.alt = item.title;
-      heroPreviewCaption.innerHTML = `<strong>${item.title}</strong>${item.subtitle}`;
+      heroPreviewCaption.querySelector('strong').textContent = item.title;
       heroPreviewImg.style.opacity = '1';
 
       if (heroDotsNav) {
@@ -203,33 +179,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Create dot buttons
   if (heroDotsNav) {
-    heroDotsNav.innerHTML = heroFeaturedItems.map((_, i) => `
-      <button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Mostrar joya ${i + 1}" aria-pressed="${i === 0}"></button>
+    heroDotsNav.innerHTML = heroFeaturedItems.map((item, i) => `
+      <button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Mostrar ${item.title}" aria-pressed="${i === 0}"></button>
     `).join('');
 
     heroDotsNav.querySelectorAll('.hero-dot').forEach(dot => {
       dot.addEventListener('click', (e) => {
         const idx = Number(e.currentTarget.dataset.index);
         setHeroSlide(idx);
-        restartHeroTimer();
       });
     });
   }
-
-  function startHeroTimer() {
-    heroTimer = setInterval(() => {
-      const nextIndex = (currentHeroIndex + 1) % heroFeaturedItems.length;
-      setHeroSlide(nextIndex);
-    }, 4500);
-  }
-
-  function restartHeroTimer() {
-    if (heroTimer) clearInterval(heroTimer);
-    if (!reducedMotion.matches) startHeroTimer();
-  }
-
-  reducedMotion.addEventListener('change', restartHeroTimer);
-  restartHeroTimer();
 
   /* ==========================================================================
      3. RENDERING DINÁMICO DEL CATÁLOGO DE PRODUCTOS
