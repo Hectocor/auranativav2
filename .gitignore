@@ -1,3 +1,8 @@
 assets/video/
 assets/imgs/
 assets/videos/*.mp4
+
+node_modules/
+playwright-report/
+test-results/
+/.agents/skills/

@@ -174,14 +174,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentHeroIndex = 0;
   let heroTimer = null;
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let heroSwap;
+
   function setHeroSlide(index) {
     if (!heroPreviewImg || !heroPreviewCaption) return;
     currentHeroIndex = index;
 
-    // Smooth fade out
-    heroPreviewImg.style.opacity = '0.3';
-    
-    setTimeout(() => {
+    clearTimeout(heroSwap);
+    const duration = reducedMotion.matches ? 0 : 180;
+    heroPreviewImg.style.opacity = duration ? '0.3' : '1';
+
+    heroSwap = setTimeout(() => {
       const item = heroFeaturedItems[index];
       heroPreviewImg.src = item.src;
       heroPreviewImg.alt = item.title;
@@ -191,20 +195,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (heroDotsNav) {
         heroDotsNav.querySelectorAll('.hero-dot').forEach((dot, idx) => {
           dot.classList.toggle('active', idx === index);
+          dot.setAttribute('aria-pressed', String(idx === index));
         });
       }
-    }, 250);
+    }, duration);
   }
 
   // Create dot buttons
   if (heroDotsNav) {
     heroDotsNav.innerHTML = heroFeaturedItems.map((_, i) => `
-      <span class="hero-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></span>
+      <button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Mostrar joya ${i + 1}" aria-pressed="${i === 0}"></button>
     `).join('');
 
     heroDotsNav.querySelectorAll('.hero-dot').forEach(dot => {
       dot.addEventListener('click', (e) => {
-        const idx = parseInt(e.target.getAttribute('data-index'));
+        const idx = Number(e.currentTarget.dataset.index);
         setHeroSlide(idx);
         restartHeroTimer();
       });
@@ -220,10 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function restartHeroTimer() {
     if (heroTimer) clearInterval(heroTimer);
-    startHeroTimer();
+    if (!reducedMotion.matches) startHeroTimer();
   }
 
-  startHeroTimer();
+  reducedMotion.addEventListener('change', restartHeroTimer);
+  restartHeroTimer();
 
   /* ==========================================================================
      3. RENDERING DINÁMICO DEL CATÁLOGO DE PRODUCTOS
@@ -321,6 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const productModal = document.getElementById('product-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
+  let modalReturnFocus;
 
   function openProductModal(id) {
     const prod = productos.find(p => p.id === id);
@@ -364,13 +371,18 @@ document.addEventListener('DOMContentLoaded', () => {
       waBtn.href = `https://wa.me/56995127168?text=Hola%20Aura%20Nativa%2C%20me%20interesa%20consultar%20detalles%20y%20disponibilidad%20de%3A%20${encodeURIComponent(prod.nombre)}`;
     }
 
+    modalReturnFocus = document.activeElement;
     productModal.classList.add('active');
+    productModal.setAttribute('aria-hidden', 'false');
+    modalCloseBtn?.focus();
     document.body.style.overflow = 'hidden';
   }
 
   function closeProductModal() {
-    if (!productModal) return;
+    if (!productModal?.classList.contains('active')) return;
     productModal.classList.remove('active');
+    modalReturnFocus?.focus({ preventScroll: true });
+    productModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -476,13 +488,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
   }
 

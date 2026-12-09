@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "http-server": "^14.1.1"
+  },
+  "name": "auranativav2",
+  "version": "2.0.0",
+  "scripts": {
+    "serve": "http-server . -a 127.0.0.1 -p 4173 -c-1",
+    "test": "playwright test",
+    "setup:skills": "node scripts/install-skills.mjs"
+  },
+  "private": true
+}
